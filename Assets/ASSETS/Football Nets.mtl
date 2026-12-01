@@ -1,0 +1,19 @@
+newmtl Football_Nets:mesh_football_goal
+illum 4
+Kd 0.00 0.00 0.00
+Ka 1.00 1.00 1.00
+Tf 1.00 1.00 1.00
+map_Kd mesh_football_goal_diffuse.png
+Ni 1.50
+Ks 0.00 0.00 0.00
+map_Ks mesh_football_goal_specular.png
+Ns 0.00
+newmtl Football_Nets:mesh_football_goal_net
+illum 4
+Kd 0.00 0.00 0.00
+Ka 1.00 1.00 1.00
+Tf 1.00 1.00 1.00
+map_Kd -o_0.499999_-7.98528_-s_12.000005_12.000005_rope_net_2_diffuse.png
+Ni 1.50
+Ks 0.50 0.50 0.50
+Ns 0.00
