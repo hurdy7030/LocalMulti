@@ -54,7 +54,7 @@ public class PlayerBehav : MonoBehaviour
     [SerializeField, Min(0f)]
     private float rotationHopImpulse = 2f;
 
-    private readonly Queue<int> rotationRequests = new Queue<int>();
+    private readonly Queue<int> rotationRequests = new Queue<int>(); // Queue for rotation requests
     private bool rotationPhysics;
     private Quaternion previousInputTilt = Quaternion.identity;
 
@@ -83,7 +83,6 @@ public class PlayerBehav : MonoBehaviour
 
         BoxCollider box = GetComponent<BoxCollider>();
         localFoot = box.center - Vector3.up * (box.size.y * 0.5f);
-
 
         footPosition = transform.TransformPoint(localFoot);
         uprightOffset = transform.position - footPosition;
@@ -126,11 +125,11 @@ public class PlayerBehav : MonoBehaviour
             bool shouldHop = IsGroundedForRotationHop();
             if (body.isKinematic)
             {
-                body.isKinematic = false;
+                body.isKinematic = false; // Unkinematic the body
                 if (!rotationPhysics)
-            body.angularVelocity = recentTiltAngularVelocity;
+            body.angularVelocity = recentTiltAngularVelocity; // Set the angular velocity to the recent tilt angular velocity
             }
-            rotationPhysics = true;
+            rotationPhysics = true; 
             if (shouldHop)
             {
                 body.AddForce(Vector3.up * rotationHopImpulse, ForceMode.Impulse);
@@ -153,17 +152,12 @@ public class PlayerBehav : MonoBehaviour
                 RestoreTiltControl();
             return;
         }
-
+ 
         Vector3 leanDirection = new Vector3(stick.x, 0f, stick.y);
-        Quaternion tilt = stick.sqrMagnitude > 0f
-            ? Quaternion.AngleAxis(maxTiltAngle * stick.magnitude,
-                Vector3.Cross(Vector3.up, leanDirection).normalized)
-            : Quaternion.identity;
-
+        Quaternion tilt = stick.sqrMagnitude > 0f ? Quaternion.AngleAxis(maxTiltAngle * stick.magnitude, Vector3.Cross(Vector3.up, leanDirection).normalized) : Quaternion.identity;
+        
         Quaternion targetRotation = tilt * uprightRotation;
-        Quaternion rotationDelta = rotationPhysics
-            ? tilt * Quaternion.Inverse(previousInputTilt)
-            : targetRotation * Quaternion.Inverse(body.rotation);
+        Quaternion rotationDelta = rotationPhysics ? tilt * Quaternion.Inverse(previousInputTilt) : targetRotation * Quaternion.Inverse(body.rotation);
         previousInputTilt = tilt;
         // Use the shortest rotation and convert degrees per physics step to radians/second.
         if (rotationDelta.w < 0f)
