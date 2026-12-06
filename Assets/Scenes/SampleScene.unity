@@ -424,6 +424,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -502,7 +503,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 68.9, z: -111.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 622107922}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 32.166, y: 0, z: 0}
 --- !u!114 &330585547
@@ -549,6 +551,71 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b9b97eb640cf04bbad6a84b9bc1752, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraShake
+  start: 0
+  duration: 0.5
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 8.3269
+      outSlope: 8.3269
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.03479152
+      value: 0.28970551
+      inSlope: -0.00017441984
+      outSlope: -0.00017441984
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.09543432
+    - serializedVersion: 3
+      time: 0.37156254
+      value: 0.016680771
+      inSlope: -0.18353152
+      outSlope: -0.18353152
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.28366083
+    - serializedVersion: 3
+      time: 0.5595238
+      value: 0.003540039
+      inSlope: -0.009958687
+      outSlope: -0.009958687
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.055740815
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -0.00042235624
+      outSlope: -0.00042235624
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.053949136
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -806,12 +873,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 622107918}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.001381101, y: -0.7535844, z: -0.0015844812, w: 0.65734774}
-  m_LocalPosition: {x: 215.80293, y: -2.9801393, z: 27.608124}
+  m_LocalRotation: {x: -0.18343306, y: -0.72452873, z: 0.20724411, w: 0.63123715}
+  m_LocalPosition: {x: 215.80293, y: 12.998016, z: 155.68478}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 330585546}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &664546892
 GameObject:
@@ -2819,4 +2886,3 @@ SceneRoots:
   - {fileID: 1805751618}
   - {fileID: 1715057098}
   - {fileID: 330585546}
-  - {fileID: 622107922}
