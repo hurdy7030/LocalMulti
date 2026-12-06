@@ -17,11 +17,20 @@ public class S_PlayerControl : MonoBehaviour
     [SerializeField, Range(0f, 0.4f)]
     private float stickDeadzone = 0.12f;
 
+    [SerializeField, Min(0.01f)]
+    private float spinDuration = 0.35f;
+
     private S_GamepadAssign gamepadAssign;
     private Rigidbody body;
     private Quaternion uprightRotation;
+    private Quaternion currentTiltRotation;
+    private Vector3 spinAnchorPosition;
+    private Quaternion spinBaseRotation;
     private Vector2 stick;
     private bool jumpRequested;
+    private bool spinRequested;
+    private bool spinning;
+    private float spinAngle;
     private bool canJump = true;
     private bool grounded;
 
@@ -30,6 +39,7 @@ public class S_PlayerControl : MonoBehaviour
         gamepadAssign = GetComponent<S_GamepadAssign>();
         body = GetComponent<Rigidbody>();
         uprightRotation = transform.rotation;
+        currentTiltRotation = uprightRotation;
 
         if (groundPoint == null)
         {
@@ -56,6 +66,8 @@ public class S_PlayerControl : MonoBehaviour
         stick = ApplyStickDeadzone(gamepad.leftStick.ReadValue());
         if (gamepad.buttonSouth.wasPressedThisFrame && canJump)
             jumpRequested = true;
+        if (gamepad.buttonWest.wasPressedThisFrame && !spinning)
+            spinRequested = true;
     }
 
     private void FixedUpdate()
@@ -63,9 +75,46 @@ public class S_PlayerControl : MonoBehaviour
         if (grounded && body.linearVelocity.y <= 0.1f)
             canJump = true;
 
-        ApplyStickTilt();
+        if (spinRequested && !spinning)
+        {
+            spinRequested = false;
+            spinning = true;
+            spinAngle = 0f;
+            spinAnchorPosition = body.position;
+            spinBaseRotation = currentTiltRotation;
+            body.isKinematic = true;
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+        }
 
-        if (!jumpRequested)
+        if (spinning)
+        {
+            spinAngle += 360f / spinDuration * Time.fixedDeltaTime;
+            if (spinAngle >= 360f)
+            {
+                spinAngle = 0f;
+                spinning = false;
+                body.rotation = spinBaseRotation;
+                body.position = spinAnchorPosition;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
+                body.isKinematic = false;
+            }
+            else
+            {
+                body.rotation = spinBaseRotation * Quaternion.AngleAxis(-spinAngle, Vector3.forward);
+                body.position = spinAnchorPosition;
+            }
+        }
+        else
+        {
+            ApplyStickTilt();
+        }
+
+        if (spinning)
+            jumpRequested = false;
+
+        if (!jumpRequested || spinning)
             return;
 
         jumpRequested = false;
@@ -126,7 +175,8 @@ public class S_PlayerControl : MonoBehaviour
             }
         }
 
-        Quaternion delta = targetRotation * Quaternion.Inverse(body.rotation);
+        Quaternion delta = targetRotation * Quaternion.Inverse(currentTiltRotation);
+        currentTiltRotation = targetRotation;
         body.rotation = targetRotation;
         body.position = pivot + delta * (body.position - pivot);
     }

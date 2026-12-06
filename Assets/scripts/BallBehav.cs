@@ -25,7 +25,12 @@ public class BallBehav : MonoBehaviour
     private void Update()
     {
         if (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame)
-            resetRequested = true;
+            RequestReset();
+    }
+
+    public void RequestReset()
+    {
+        resetRequested = true;
     }
 
     private void FixedUpdate()
