@@ -3,7 +3,37 @@ guid: e4bde561dd915364bbdfa5cccd5c4d1b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: base_football_field
+    second: {fileID: 2100000, guid: f2e06469fc9f7e444ac21a5784849f17, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: football_field
+    second: {fileID: 2100000, guid: 5472caf987171d44b9fbbb66a108e5f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: grass_dark_football_field
+    second: {fileID: 2100000, guid: e05b7f8923c324d46abc02ed0ef2deee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ground_dark_football_field
+    second: {fileID: 2100000, guid: f55e028dccb7a914fb3624eea3dd79db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ground_light_football_field
+    second: {fileID: 2100000, guid: 375be483b72f23a468d5aa60c0e5520a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: razmetka1
+    second: {fileID: 2100000, guid: 646288e02b3ff6e4a9e0de0461eeac8a, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -97,7 +127,7 @@ ModelImporter:
     armStretch: 0.05
     legStretch: 0.05
     feetSpacing: 0
-    globalScale: 1
+    globalScale: 100
     rootMotionBoneName: 
     hasTranslationDoF: 0
     hasExtraRoot: 0
