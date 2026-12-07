@@ -23,6 +23,9 @@ public class S_PlayerControl : MonoBehaviour
     [SerializeField, Min(0.01f)]
     private float spinDuration = 0.35f;
 
+    [SerializeField]
+    private bool reverseSpinDirection = false;
+
     private S_GamepadAssign gamepadAssign;
     private Rigidbody body;
     private Quaternion uprightRotation;
@@ -110,7 +113,7 @@ public class S_PlayerControl : MonoBehaviour
             }
             else
             {
-                Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(-spinAngle, Vector3.forward);
+                Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(reverseSpinDirection ? spinAngle : -spinAngle, Vector3.forward);
                 body.rotation = spinRotation;
                 body.position = spinPivotPosition + spinRotation * spinPivotOffset;
             }
