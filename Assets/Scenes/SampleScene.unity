@@ -632,7 +632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 438283476}
   followRatio: 0.1
-  maxOffset: 1
+  maxOffset: 3
   smoothTime: 0.3
 --- !u!1 &369401423
 GameObject:
@@ -1391,7 +1391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 918988112}
   m_Layer: 0
-  m_Name: GroundPoint
+  m_Name: GroundPoint_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1406,7 +1406,7 @@ Transform:
   m_GameObject: {fileID: 918988111}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.023, z: 0}
+  m_LocalPosition: {x: 0, y: 0.005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2566,6 +2566,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1615693265}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615693267}
   m_SourcePrefab: {fileID: 100100000, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
 --- !u!1 &1615693258 stripped
 GameObject:
@@ -2592,7 +2595,7 @@ MonoBehaviour:
   jumpImpulse: 8
   groundPoint: {fileID: 918988112}
   middlePoint: {fileID: 774120332}
-  maxTiltAngle: 30
+  maxTiltAngle: 25
   stickDeadzone: 0.12
   spinDuration: 0.35
   reverseSpinDirection: 1
@@ -2617,7 +2620,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615693258}
   serializedVersion: 5
-  m_Mass: 5
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -2768,6 +2771,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1615693267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615693258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da964b4392eaf6d4aa0664372ba50f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_LocationLimition
+  limitY: -1.01
 --- !u!1001 &1631169189
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2832,6 +2848,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 9bc20d507b8859141b0528c468911a69, type: 2}
+    - target: {fileID: 8716696373277586248, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      propertyPath: m_Name
+      value: "GroundPoint\u2014\u2014"
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -2860,6 +2880,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1631169197}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1631169199}
   m_SourcePrefab: {fileID: 100100000, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
 --- !u!1 &1631169190 stripped
 GameObject:
@@ -2886,7 +2909,7 @@ MonoBehaviour:
   jumpImpulse: 8
   groundPoint: {fileID: 2144977625}
   middlePoint: {fileID: 508865639}
-  maxTiltAngle: 30
+  maxTiltAngle: 25
   stickDeadzone: 0.12
   spinDuration: 0.35
   reverseSpinDirection: 0
@@ -2911,7 +2934,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1631169190}
   serializedVersion: 5
-  m_Mass: 5
+  m_Mass: 10
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -3062,6 +3085,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1631169199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631169190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da964b4392eaf6d4aa0664372ba50f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_LocationLimition
+  limitY: -1.01
 --- !u!1 &1704733838
 GameObject:
   m_ObjectHideFlags: 0
@@ -4137,7 +4173,7 @@ Transform:
   m_GameObject: {fileID: 2144977624}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.031, z: 0}
+  m_LocalPosition: {x: 0, y: 0.005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
