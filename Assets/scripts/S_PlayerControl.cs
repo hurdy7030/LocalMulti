@@ -23,6 +23,7 @@ public class S_PlayerControl : MonoBehaviour
     [SerializeField, Min(0.01f)]
     private float spinDuration = 0.35f;
 
+    //add player2 reverse spine option
     [SerializeField]
     private bool reverseSpinDirection = false;
 
@@ -113,6 +114,7 @@ public class S_PlayerControl : MonoBehaviour
             }
             else
             {
+                //add player2 reverse spine option
                 Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(reverseSpinDirection ? spinAngle : -spinAngle, Vector3.forward);
                 body.rotation = spinRotation;
                 body.position = spinPivotPosition + spinRotation * spinPivotOffset;
