@@ -11,6 +11,9 @@ public class S_PlayerControl : MonoBehaviour
     [SerializeField]
     private Transform groundPoint;
 
+    [SerializeField]
+    private Transform middlePoint;
+
     [SerializeField, Range(0f, 80f)]
     private float maxTiltAngle = 30f;
 
@@ -25,6 +28,8 @@ public class S_PlayerControl : MonoBehaviour
     private Quaternion uprightRotation;
     private Quaternion currentTiltRotation;
     private Vector3 spinAnchorPosition;
+    private Vector3 spinPivotPosition;
+    private Vector3 spinPivotOffset;
     private Quaternion spinBaseRotation;
     private Vector2 stick;
     private bool jumpRequested;
@@ -41,15 +46,16 @@ public class S_PlayerControl : MonoBehaviour
         uprightRotation = transform.rotation;
         currentTiltRotation = uprightRotation;
 
-        if (groundPoint == null)
+        if (groundPoint == null || middlePoint == null)
         {
             foreach (Transform child in GetComponentsInChildren<Transform>(true))
             {
-                if (child != transform && child.name == "GroundPoint")
-                {
+                if (child == transform)
+                    continue;
+                if (groundPoint == null && child.name == "GroundPoint")
                     groundPoint = child;
-                    break;
-                }
+                else if (middlePoint == null && child.name == "MiddlePoint")
+                    middlePoint = child;
             }
         }
     }
@@ -82,6 +88,8 @@ public class S_PlayerControl : MonoBehaviour
             spinAngle = 0f;
             spinAnchorPosition = body.position;
             spinBaseRotation = currentTiltRotation;
+            spinPivotPosition = middlePoint != null ? middlePoint.position : body.position;
+            spinPivotOffset = Quaternion.Inverse(spinBaseRotation) * (body.position - spinPivotPosition);
             body.isKinematic = true;
             body.linearVelocity = Vector3.zero;
             body.angularVelocity = Vector3.zero;
@@ -102,8 +110,9 @@ public class S_PlayerControl : MonoBehaviour
             }
             else
             {
-                body.rotation = spinBaseRotation * Quaternion.AngleAxis(-spinAngle, Vector3.forward);
-                body.position = spinAnchorPosition;
+                Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(-spinAngle, Vector3.forward);
+                body.rotation = spinRotation;
+                body.position = spinPivotPosition + spinRotation * spinPivotOffset;
             }
         }
         else
