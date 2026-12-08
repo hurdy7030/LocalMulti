@@ -18,12 +18,13 @@ public class S_Goal : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        TryScore(GetBall(other.attachedRigidbody, other));
+        BallBehav ball = GetBall(other.attachedRigidbody, other);
+        if (ball == null)
+            return;
 
-        //var em = scoreParticleSystem.emission;
-
-        //em.enabled = true;
-        scoreParticleSystem.Play();
+        TryScore(ball);
+        if (scoreParticleSystem != null)
+            scoreParticleSystem.Play();
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)

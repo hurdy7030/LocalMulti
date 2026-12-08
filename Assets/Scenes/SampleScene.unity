@@ -314,7 +314,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0, g: 0.06425868, b: 0.5622641, a: 1}
+      maxColor: {r: 0.2688679, g: 0.87825364, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -5140,6 +5140,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1615693267}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1615693268}
   m_SourcePrefab: {fileID: 100100000, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
 --- !u!1 &1615693258 stripped
 GameObject:
@@ -5170,6 +5173,18 @@ MonoBehaviour:
   stickDeadzone: 0.12
   spinDuration: 0.3
   reverseSpinDirection: 1
+--- !u!114 &1615693268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615693258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c84ad1831ba8641808195e3132f3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_SuperJump
 --- !u!114 &1615693261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5458,6 +5473,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1631169199}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1631169200}
   m_SourcePrefab: {fileID: 100100000, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
 --- !u!1 &1631169190 stripped
 GameObject:
@@ -5488,6 +5506,18 @@ MonoBehaviour:
   stickDeadzone: 0.12
   spinDuration: 0.3
   reverseSpinDirection: 0
+--- !u!114 &1631169200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1631169190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1c84ad1831ba8641808195e3132f3b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_SuperJump
 --- !u!114 &1631169193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6186,7 +6216,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.5584905, g: 0.08430046, b: 0.08430046, a: 1}
+      maxColor: {r: 0.8113208, g: 0.14925243, b: 0.14925243, a: 1}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}

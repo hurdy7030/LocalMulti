@@ -40,6 +40,7 @@ public class S_PlayerControl : MonoBehaviour
     private bool spinRequested;
     private bool spinning;
     private float spinAngle;
+    private float spinSign = -1f;
     private bool canJump = true;
     private bool grounded;
 
@@ -76,8 +77,13 @@ public class S_PlayerControl : MonoBehaviour
         stick = ApplyStickDeadzone(gamepad.leftStick.ReadValue());
         if (gamepad.buttonSouth.wasPressedThisFrame && canJump)
             jumpRequested = true;
-        if (gamepad.buttonWest.wasPressedThisFrame && !spinning)
-            spinRequested = true;
+        if (!spinning && !spinRequested)
+        {
+            if (gamepad.buttonWest.wasPressedThisFrame)
+                RequestSpin(false);
+            else if (gamepad.buttonEast.wasPressedThisFrame)
+                RequestSpin(true);
+        }
     }
 
     private void FixedUpdate()
@@ -114,8 +120,7 @@ public class S_PlayerControl : MonoBehaviour
             }
             else
             {
-                //add player2 reverse spine option
-                Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(reverseSpinDirection ? spinAngle : -spinAngle, Vector3.forward);
+                Quaternion spinRotation = spinBaseRotation * Quaternion.AngleAxis(spinSign * spinAngle, Vector3.forward);
                 body.rotation = spinRotation;
                 body.position = spinPivotPosition + spinRotation * spinPivotOffset;
             }
@@ -151,6 +156,11 @@ public class S_PlayerControl : MonoBehaviour
         grounded = false;
     }
 
+    public void AdjustJumpImpulse(float amount)
+    {
+        jumpImpulse = Mathf.Max(0f, jumpImpulse + amount);
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         UpdateGrounded(collision);
@@ -171,6 +181,13 @@ public class S_PlayerControl : MonoBehaviour
                 return;
             }
         }
+    }
+
+    private void RequestSpin(bool opposite)
+    {
+        spinRequested = true;
+        bool reversed = reverseSpinDirection ^ opposite;
+        spinSign = reversed ? 1f : -1f;
     }
 
     private void ApplyStickTilt()
