@@ -2824,7 +2824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea373ec82c33ddd47b2964820b9bfd3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_PlayerControl
-  jumpImpulse: 13
+  jumpImpulse: 14
   groundPoint: {fileID: 918988112}
   middlePoint: {fileID: 774120332}
   maxTiltAngle: 25
@@ -3142,7 +3142,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea373ec82c33ddd47b2964820b9bfd3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::S_PlayerControl
-  jumpImpulse: 13
+  jumpImpulse: 14
   groundPoint: {fileID: 2144977625}
   middlePoint: {fileID: 508865639}
   maxTiltAngle: 25
