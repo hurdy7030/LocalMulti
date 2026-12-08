@@ -8,6 +8,9 @@ public class S_Goal : MonoBehaviour
 
     private bool pendingReset;
 
+    //Particle System stuff
+    [SerializeField] ParticleSystem scoreParticleSystem;
+
     private void OnCollisionEnter(Collision collision)
     {
         TryScore(GetBall(collision.rigidbody, collision.collider));
@@ -16,6 +19,11 @@ public class S_Goal : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         TryScore(GetBall(other.attachedRigidbody, other));
+
+        //var em = scoreParticleSystem.emission;
+
+        //em.enabled = true;
+        scoreParticleSystem.Play();
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)
