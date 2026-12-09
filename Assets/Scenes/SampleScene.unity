@@ -7478,7 +7478,8 @@ MonoBehaviour:
   - {fileID: 152939399}
   filledScoreSprite: {fileID: 21300000, guid: f5280ad06c0de7142ba892190be56062, type: 3}
   litColor: {r: 1, g: 1, b: 1, a: 1}
-  scoreAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
+  CrowdCheerAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
+  WhistlingAudioClip: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
 --- !u!82 &1557290256
 AudioSource:
   m_ObjectHideFlags: 0
@@ -8708,7 +8709,8 @@ MonoBehaviour:
   - {fileID: 81763682}
   filledScoreSprite: {fileID: 21300000, guid: c54c8f8c2046e8b428c2b3c5987d1aea, type: 3}
   litColor: {r: 1, g: 1, b: 1, a: 1}
-  scoreAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
+  CrowdCheerAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
+  WhistlingAudioClip: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
 --- !u!82 &1729374954
 AudioSource:
   m_ObjectHideFlags: 0

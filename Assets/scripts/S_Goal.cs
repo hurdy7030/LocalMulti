@@ -49,9 +49,9 @@ public class S_Goal : MonoBehaviour
             scoreParticleSystem.Play();
 
         if (CrowdCheerAudioClip != null)
-            GetComponent<AudioSource>().PlayOneShot(CrowdCheerAudioClip);
+            GetComponent<AudioSource>().PlayOneShot(CrowdCheerAudioClip, 0.75f);
         if (WhistlingAudioClip != null)
-            GetComponent<AudioSource>().PlayOneShot(WhistlingAudioClip);
+            GetComponent<AudioSource>().PlayOneShot(WhistlingAudioClip, 1f);
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)
