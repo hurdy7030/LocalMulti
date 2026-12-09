@@ -11,7 +11,6 @@ public class S_Fx : MonoBehaviour
     private Rigidbody body;
     private Vector3 initialFxScale;
     private Vector3 lastDirection = Vector3.forward;
-    private bool hiddenUntilPlayerHit;
 
     private void Awake()
     {
@@ -21,23 +20,6 @@ public class S_Fx : MonoBehaviour
         Hide();
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (!isActiveAndEnabled)
-            return;
-
-        Rigidbody otherBody = collision.rigidbody;
-        if (otherBody == null)
-        {
-            hiddenUntilPlayerHit = true;
-            Hide();
-        }
-        else if (otherBody.GetComponent<S_PlayerControl>() != null)
-        {
-            hiddenUntilPlayerHit = false;
-        }
-    }
-
     private void LateUpdate()
     {
         if (frontFx == null)
@@ -45,7 +27,7 @@ public class S_Fx : MonoBehaviour
 
         Vector3 velocity = body.linearVelocity;
         float threshold = Mathf.Max(0f, speedThreshold);
-        if (hiddenUntilPlayerHit || velocity.sqrMagnitude < threshold * threshold)
+        if (velocity.sqrMagnitude < threshold * threshold)
         {
             Hide();
             return;
