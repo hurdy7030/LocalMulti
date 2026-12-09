@@ -39,6 +39,8 @@ public class S_PlayerControl : MonoBehaviour
     private bool jumpRequested;
     private bool spinRequested;
     private bool spinning;
+    // 改动
+    public bool IsSpinning => spinning;
     private float spinAngle;
     private float spinSign = -1f;
     private bool canJump = true;
@@ -81,7 +83,8 @@ public class S_PlayerControl : MonoBehaviour
         {
             if (gamepad.buttonWest.wasPressedThisFrame)
                 RequestSpin(false);
-            else if (gamepad.buttonEast.wasPressedThisFrame)
+            // 改动
+            else if (gamepad.buttonEast.wasPressedThisFrame || gamepad.buttonNorth.wasPressedThisFrame)
                 RequestSpin(true);
         }
     }

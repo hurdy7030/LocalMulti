@@ -9,9 +9,6 @@ public class BallBehav : MonoBehaviour
 
     [SerializeField] private CameraShake shakeCamera;
 
-    [SerializeField, Min(0f)]
-    private float upwardHitImpulse = 1.5f;
-
     private Rigidbody body;
     private Vector3 startingPosition;
     private Quaternion startingRotation;
@@ -53,13 +50,15 @@ public class BallBehav : MonoBehaviour
         if (body.isKinematic || collision.contactCount == 0 || collision.rigidbody == null)
             return;
 
-        if (collision.rigidbody.GetComponent<S_PlayerControl>() == null)
+        S_PlayerControl player = collision.rigidbody.GetComponent<S_PlayerControl>();
+        if (player == null)
             return;
 
-        ContactPoint contact = collision.GetContact(0);
-        // Preserve the contact-direction strike and add a world-up impulse for lift.
-        body.AddForceAtPosition(contact.normal * ballHitImpulse, contact.point, ForceMode.Impulse);
-        body.AddForce(Vector3.up * upwardHitImpulse, ForceMode.Impulse);
+        if (player.IsSpinning)
+        {
+            ContactPoint contact = collision.GetContact(0);
+            body.AddForceAtPosition(contact.normal * ballHitImpulse, contact.point, ForceMode.Impulse);
+        }
         shakeCamera.Shake();
     }
 }
