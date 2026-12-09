@@ -16,6 +16,8 @@ public class S_Goal : MonoBehaviour
     [SerializeField] Sprite filledScoreSprite;
     [SerializeField] Color litColor = Color.white;
 
+    [SerializeField] AudioSource scoreAudioSource;
+
     private int litCount;
     private bool gameEnded;
 
@@ -43,6 +45,9 @@ public class S_Goal : MonoBehaviour
         TryScore(ball);
         if (scoreParticleSystem != null)
             scoreParticleSystem.Play();
+
+
+
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)
