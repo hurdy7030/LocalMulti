@@ -25,7 +25,7 @@ public class S_Goal : MonoBehaviour
     private void OnEnable()
     {
         S_EndGame.OnEndGame += StopScoring;
-        GetComponent<AudioSource>().clip = scoreAudioClip;
+        GetComponent<AudioSource>();
     }
 
     private void OnDisable()
