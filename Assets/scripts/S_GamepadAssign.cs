@@ -6,6 +6,8 @@ public class S_GamepadAssign : MonoBehaviour
     [SerializeField, Range(1, 2)]
     private int controllerNumber = 1;
 
+    public int ControllerNumber => controllerNumber;
+
     private static readonly Gamepad[] controllerSlots = new Gamepad[2];
 
     public Gamepad Assigned { get; private set; }
