@@ -1,3 +1,4 @@
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,20 +7,33 @@ public class SoundControl : MonoBehaviour
 {
     [SerializeField] private AudioClip jumpSFX;
     [SerializeField] private AudioClip soccerHitSFX;
+    [SerializeField] private AudioClip hitSFX;
 
     private AudioSource audioSource;
     private S_GamepadAssign gamepadAssign;
     private S_PlayerControl playerControl;
+    private S_PlayerDam playerDamage;
+    private bool wasStunned;
+    // Read the actual damage state without changing S_PlayerDam or duplicating its hit rules.
+    private static readonly FieldInfo stunnedField = typeof(S_PlayerDam).GetField(
+        "stunned", BindingFlags.Instance | BindingFlags.NonPublic);
 
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
         gamepadAssign = GetComponent<S_GamepadAssign>();
         playerControl = GetComponent<S_PlayerControl>();
+        playerDamage = GetComponent<S_PlayerDam>();
     }
 
     private void Update()
     {
+        // Damage temporarily disables player control, so check audio before that guard.
+        bool stunnedNow = playerDamage != null && playerDamage.isActiveAndEnabled &&
+            stunnedField != null && (bool)stunnedField.GetValue(playerDamage);
+        if (stunnedNow && !wasStunned)
+            Play(hitSFX);
+        wasStunned = stunnedNow;
         if (playerControl == null || !playerControl.isActiveAndEnabled ||
             gamepadAssign == null)
             return;
