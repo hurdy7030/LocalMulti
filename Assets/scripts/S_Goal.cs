@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class S_Goal : MonoBehaviour
 {
@@ -11,6 +12,23 @@ public class S_Goal : MonoBehaviour
     //Particle System stuff
     [SerializeField] ParticleSystem scoreParticleSystem;
 
+    [SerializeField] Image[] scoreSlots;
+    [SerializeField] Sprite filledScoreSprite;
+    [SerializeField] Color litColor = Color.white;
+
+    private int litCount;
+    private bool gameEnded;
+
+    private void OnEnable()
+    {
+        S_EndGame.OnEndGame += StopScoring;
+    }
+
+    private void OnDisable()
+    {
+        S_EndGame.OnEndGame -= StopScoring;
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         TryScore(GetBall(collision.rigidbody, collision.collider));
@@ -19,7 +37,7 @@ public class S_Goal : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         BallBehav ball = GetBall(other.attachedRigidbody, other);
-        if (ball == null)
+        if (ball == null || gameEnded)
             return;
 
         TryScore(ball);
@@ -41,11 +59,35 @@ public class S_Goal : MonoBehaviour
 
     private void TryScore(BallBehav ball)
     {
-        if (ball == null || pendingReset)
+        if (ball == null || pendingReset || gameEnded)
             return;
 
+        LightNextScore();
         pendingReset = true;
         StartCoroutine(ResetAfterDelay(ball));
+
+        if (scoreSlots != null && scoreSlots.Length > 0 && litCount >= scoreSlots.Length)
+            S_EndGame.End();
+    }
+
+    private void StopScoring()
+    {
+        gameEnded = true;
+    }
+
+    private void LightNextScore()
+    {
+        if (scoreSlots == null || litCount >= scoreSlots.Length)
+            return;
+
+        Image slot = scoreSlots[litCount];
+        litCount++;
+        if (slot == null)
+            return;
+
+        slot.color = litColor;
+        if (filledScoreSprite != null)
+            slot.sprite = filledScoreSprite;
     }
 
     private IEnumerator ResetAfterDelay(BallBehav ball)

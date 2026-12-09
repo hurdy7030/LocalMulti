@@ -2856,7 +2856,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 90
+  m_text: '90
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3c334585be9b1a948b7ed95286b11509, type: 2}
   m_sharedMaterial: {fileID: 4406149289209380223, guid: 3c334585be9b1a948b7ed95286b11509, type: 2}
@@ -4279,6 +4281,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 678860825}
+  - component: {fileID: 678860826}
   m_Layer: 0
   m_Name: In-Game UI
   m_TagString: Untagged
@@ -4304,6 +4307,19 @@ Transform:
   - {fileID: 736516112}
   m_Father: {fileID: 1805751618}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &678860826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 678860824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93acec87901182a4f91d0743f011e581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_EndGame
+  EndMenu: {fileID: 422092280}
 --- !u!1 &713593648
 GameObject:
   m_ObjectHideFlags: 0
@@ -4388,6 +4404,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 736516112}
+  - component: {fileID: 736516113}
   m_Layer: 5
   m_Name: Timer
   m_TagString: Untagged
@@ -4416,6 +4433,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 7.200012}
   m_SizeDelta: {x: 73.2643, y: 39.4971}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &736516113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736516111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87173a8c826ad02478094959657708b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_Timer
+  timerText: {fileID: 130586290}
+  duration: 90
 --- !u!1 &774120331
 GameObject:
   m_ObjectHideFlags: 0
@@ -6317,7 +6348,7 @@ GameObject:
   - component: {fileID: 1557290251}
   - component: {fileID: 1557290255}
   m_Layer: 0
-  m_Name: Goal1
+  m_Name: BlueGoal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6430,6 +6461,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_Goal
   resetDelay: 1
   scoreParticleSystem: {fileID: 6287241}
+  scoreSlots:
+  - {fileID: 1109083202}
+  - {fileID: 1409619311}
+  - {fileID: 152939399}
+  filledScoreSprite: {fileID: 21300000, guid: f5280ad06c0de7142ba892190be56062, type: 3}
+  litColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1603932585
 GameObject:
   m_ObjectHideFlags: 0
@@ -7376,7 +7413,7 @@ GameObject:
   - component: {fileID: 1729374950}
   - component: {fileID: 1729374953}
   m_Layer: 0
-  m_Name: Goal
+  m_Name: RedGoal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7489,6 +7526,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::S_Goal
   resetDelay: 1
   scoreParticleSystem: {fileID: 1786223844}
+  scoreSlots:
+  - {fileID: 1867185092}
+  - {fileID: 1603932587}
+  - {fileID: 81763682}
+  filledScoreSprite: {fileID: 21300000, guid: c54c8f8c2046e8b428c2b3c5987d1aea, type: 3}
+  litColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1786223841
 GameObject:
   m_ObjectHideFlags: 0
