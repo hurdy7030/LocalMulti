@@ -1,0 +1,47 @@
+using UnityEngine;
+
+public class S_EndGame : MonoBehaviour
+{
+    public delegate void EndGameHandler();
+    public static event EndGameHandler OnEndGame;
+
+    static bool ended;
+    static S_EndGame current;
+
+    [SerializeField] GameObject EndMenu;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetState()
+    {
+        ended = false;
+        OnEndGame = null;
+        current = null;
+        Time.timeScale = 1f;
+    }
+
+    void Awake()
+    {
+        current = this;
+    }
+
+    void OnDestroy()
+    {
+        if (current == this)
+            current = null;
+        Time.timeScale = 1f;
+    }
+
+    public static void End()
+    {
+        if (ended)
+            return;
+
+        ended = true;
+        OnEndGame?.Invoke();
+
+        if (current != null && current.EndMenu != null)
+            current.EndMenu.SetActive(true);
+
+        Time.timeScale = 0f;
+    }
+}

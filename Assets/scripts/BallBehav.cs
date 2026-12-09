@@ -7,6 +7,9 @@ public class BallBehav : MonoBehaviour
     [SerializeField, Min(0f)]
     private float ballHitImpulse = 4f;
 
+    private int hitImpulseOverrideCount;
+    private float hitImpulseBeforeOverride;
+
     [SerializeField] private CameraShake shakeCamera;
 
     private Rigidbody body;
@@ -30,6 +33,25 @@ public class BallBehav : MonoBehaviour
     public void RequestReset()
     {
         resetRequested = true;
+    }
+
+    public void BeginHitImpulseOverride(float impulse)
+    {
+        if (hitImpulseOverrideCount == 0)
+            hitImpulseBeforeOverride = ballHitImpulse;
+
+        hitImpulseOverrideCount++;
+        ballHitImpulse = Mathf.Max(0f, impulse);
+    }
+
+    public void EndHitImpulseOverride()
+    {
+        if (hitImpulseOverrideCount <= 0)
+            return;
+
+        hitImpulseOverrideCount--;
+        if (hitImpulseOverrideCount == 0)
+            ballHitImpulse = hitImpulseBeforeOverride;
     }
 
     private void FixedUpdate()
