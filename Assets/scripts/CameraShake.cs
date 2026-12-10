@@ -5,11 +5,13 @@ public class CameraShake : MonoBehaviour
 {
     public bool start = false;
     public float duration = 1f;
+    [Min(0f)] public float cooldown = 1f;
     public AnimationCurve curve;
     public Vector3 ShakeOffset { get; private set; }
 
     private CameraFollow cameraFollow;
-    private Coroutine shakingRoutine;
+    private bool isShaking;
+    private float nextShakeTime;
     private Vector3 appliedOffset;
 
     private void Awake()
@@ -19,12 +21,11 @@ public class CameraShake : MonoBehaviour
 
     public void Shake()
     {
-        if (!isActiveAndEnabled)
+        if (!isActiveAndEnabled || isShaking || Time.time < nextShakeTime)
             return;
-        if (shakingRoutine != null)
-            StopCoroutine(shakingRoutine);
+        isShaking = true;
         SetOffset(Vector3.zero);
-        shakingRoutine = StartCoroutine(Shaking());
+        StartCoroutine(Shaking());
     }
 
     private void Update()
@@ -61,13 +62,15 @@ public class CameraShake : MonoBehaviour
             yield return null;
         }
         SetOffset(Vector3.zero);
-        shakingRoutine = null;
+        isShaking = false;
+        nextShakeTime = Time.time + Mathf.Max(0f, cooldown);
     }
 
     private void OnDisable()
     {
         StopAllCoroutines();
-        shakingRoutine = null;
+        isShaking = false;
+        nextShakeTime = Time.time + Mathf.Max(0f, cooldown);
         SetOffset(Vector3.zero);
     }
 }
