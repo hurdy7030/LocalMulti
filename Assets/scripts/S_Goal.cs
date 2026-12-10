@@ -16,12 +16,16 @@ public class S_Goal : MonoBehaviour
     [SerializeField] Sprite filledScoreSprite;
     [SerializeField] Color litColor = Color.white;
 
+    [SerializeField] AudioClip CrowdCheerAudioClip;
+    [SerializeField] AudioClip WhistlingAudioClip;
+
     private int litCount;
     private bool gameEnded;
 
     private void OnEnable()
     {
         S_EndGame.OnEndGame += StopScoring;
+        GetComponent<AudioSource>();
     }
 
     private void OnDisable()
@@ -43,6 +47,11 @@ public class S_Goal : MonoBehaviour
         TryScore(ball);
         if (scoreParticleSystem != null)
             scoreParticleSystem.Play();
+
+        if (CrowdCheerAudioClip != null)
+            GetComponent<AudioSource>().PlayOneShot(CrowdCheerAudioClip, 0.75f);
+        if (WhistlingAudioClip != null)
+            GetComponent<AudioSource>().PlayOneShot(WhistlingAudioClip, 1f);
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)
