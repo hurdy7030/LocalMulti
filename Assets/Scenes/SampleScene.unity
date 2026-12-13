@@ -4218,7 +4218,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -5213,9 +5213,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 441383820}
+  - component: {fileID: 441383822}
   - component: {fileID: 441383821}
   m_Layer: 0
-  m_Name: Whistle
+  m_Name: PlayOnStart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5247,8 +5248,8 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -5333,6 +5334,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &441383822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441383819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ab9c220a0f61ae49be29e3a7eccdb66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_PlayOnStart
+  whistle: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
+  crowd: {fileID: 8300000, guid: 604202df9e22b3b489bd25dc63b84a8c, type: 3}
 --- !u!1 &508865638
 GameObject:
   m_ObjectHideFlags: 0
@@ -7825,7 +7840,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d3c27d56443d6b944b83d4e3d51c4335, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::S_PlayerModeLocation
+  m_EditorClassIdentifier: Assembly-CSharp::S_PlayerSpawn
   Player01: {fileID: 1631169190}
   Player02: {fileID: 1615693258}
   Player03: {fileID: 2047587057}
@@ -9749,6 +9764,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TeamB_Player_02
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -10147,6 +10166,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: m_Name
       value: TeamR_Player_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -13640,8 +13663,6 @@ MonoBehaviour:
   AfterEndButton: {fileID: 834128407}
   TwoPlayerButton: {fileID: 1446579359}
   FourPlayerButton: {fileID: 430482009}
-  TeamR_Player_03: {fileID: 2047587057}
-  TeamB_Player_04: {fileID: 401320484}
   hoverDarken: 0.55
   stickThreshold: 0.5
 --- !u!1001 &1853552505
@@ -13738,7 +13759,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1860313521
 Transform:
   m_ObjectHideFlags: 0
@@ -13766,7 +13787,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 604202df9e22b3b489bd25dc63b84a8c, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 1
@@ -14566,7 +14587,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1170970068873931921, guid: f61f3ab77d1ff97418b2013280843e3f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'

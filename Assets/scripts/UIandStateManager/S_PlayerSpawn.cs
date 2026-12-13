@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class S_PlayerModeLocation : MonoBehaviour
+public class S_PlayerSpawn : MonoBehaviour
 {
 
     [SerializeField]
@@ -44,16 +44,25 @@ public class S_PlayerModeLocation : MonoBehaviour
 
     void ApplyTwoPlayerLocations()
     {
-        MoveTo(Player01, Player01_2PL_Location);
-        MoveTo(Player02, Player02_2PL_Location);
+        Place(Player01, Player01_2PL_Location);
+        Place(Player02, Player02_2PL_Location);
     }
 
     void ApplyFourPlayerLocations()
     {
-        MoveTo(Player01, Player01_4PL_Location);
-        MoveTo(Player02, Player02_4PL_Location);
-        MoveTo(Player03, Player03_4PL_Location);
-        MoveTo(Player04, Player04_4PL_Location);
+        Place(Player01, Player01_4PL_Location);
+        Place(Player02, Player02_4PL_Location);
+        Place(Player03, Player03_4PL_Location);
+        Place(Player04, Player04_4PL_Location);
+    }
+
+    static void Place(GameObject player, GameObject location)
+    {
+        if (player == null)
+            return;
+
+        MoveTo(player, location);
+        player.SetActive(true);
     }
 
     static void MoveTo(GameObject player, GameObject location)
