@@ -16,6 +16,10 @@ public class S_UISelect : MonoBehaviour
     private Button TwoPlayerButton;
     [SerializeField]
     private Button FourPlayerButton;
+    [SerializeField]
+    private GameObject TeamR_Player_03;
+    [SerializeField]
+    private GameObject TeamB_Player_04;
 
     [SerializeField, Range(0.2f, 1f)]
     private float hoverDarken = 0.55f;
@@ -34,8 +38,13 @@ public class S_UISelect : MonoBehaviour
     void OnEnable()
     {
         S_StartGameManager.OnGameStart += HandleGameStart;
+        S_StartGameManager.OnFourPlayer += ActivateFourPlayers;
         if (BeforeStartButton != null)
             BeforeStartButton.onClick.AddListener(OpenPlayerButtons);
+        if (TwoPlayerButton != null)
+            TwoPlayerButton.onClick.AddListener(S_StartGameManager.SetTwoPlayer);
+        if (FourPlayerButton != null)
+            FourPlayerButton.onClick.AddListener(S_StartGameManager.SetFourPlayer);
         gameStarted = S_StartGameManager.GameStart;
         choosingPlayers = false;
         SetPair();
@@ -44,8 +53,13 @@ public class S_UISelect : MonoBehaviour
     void OnDisable()
     {
         S_StartGameManager.OnGameStart -= HandleGameStart;
+        S_StartGameManager.OnFourPlayer -= ActivateFourPlayers;
         if (BeforeStartButton != null)
             BeforeStartButton.onClick.RemoveListener(OpenPlayerButtons);
+        if (TwoPlayerButton != null)
+            TwoPlayerButton.onClick.RemoveListener(S_StartGameManager.SetTwoPlayer);
+        if (FourPlayerButton != null)
+            FourPlayerButton.onClick.RemoveListener(S_StartGameManager.SetFourPlayer);
         RestoreColors();
     }
 
@@ -65,6 +79,14 @@ public class S_UISelect : MonoBehaviour
         SetPair();
     }
 
+    void ActivateFourPlayers()
+    {
+        if (TeamR_Player_03 != null)
+            TeamR_Player_03.SetActive(true);
+        if (TeamB_Player_04 != null)
+            TeamB_Player_04.SetActive(true);
+    }
+
     static void SetButtonActive(Button button, bool active)
     {
         if (button != null)
@@ -75,12 +97,12 @@ public class S_UISelect : MonoBehaviour
     {
         RestoreColors();
 
-        if (gameStarted)
-            pair = new[] { AfterStartButton, AfterEndButton };
-        else if (choosingPlayers)
-            pair = new[] { TwoPlayerButton, FourPlayerButton };
-        else
-            pair = new[] { BeforeStartButton, BeforeEndButton };
+        if (gameStarted) pair = new[] { AfterStartButton, AfterEndButton };
+
+        else 
+        if (choosingPlayers) pair = new[] { TwoPlayerButton, FourPlayerButton };
+
+        else pair = new[] { BeforeStartButton, BeforeEndButton };
 
         baseColors = new ColorBlock[pair.Length];
         for (int i = 0; i < pair.Length; i++)

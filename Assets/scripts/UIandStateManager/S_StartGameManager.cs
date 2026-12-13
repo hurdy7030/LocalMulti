@@ -1,50 +1,71 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class S_StartGameManager : MonoBehaviour
 {
     public delegate void GameStartHandler();
     public static event GameStartHandler OnGameStart;
+    public static event GameStartHandler OnTwoPlayer;
+    public static event GameStartHandler OnFourPlayer;
 
     public static bool GameStart { get; private set; }
+    public static bool TwoPlayer { get; private set; }
+    public static bool FourPlayer { get; private set; }
 
     [SerializeField]
-    private Button TwoPlayerButton;
-    [SerializeField]
-    private Button FourPlayerButton;
-    [SerializeField]
     private GameObject StartUI;
+
+    static S_StartGameManager current;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetState()
     {
         GameStart = false;
+        TwoPlayer = false;
+        FourPlayer = false;
         OnGameStart = null;
+        OnTwoPlayer = null;
+        OnFourPlayer = null;
+        current = null;
     }
 
-    void OnEnable()
+    void Awake()
     {
-        if (TwoPlayerButton != null)
-            TwoPlayerButton.onClick.AddListener(PlayerSelect);
-        if (FourPlayerButton != null)
-            FourPlayerButton.onClick.AddListener(PlayerSelect);
+        current = this;
     }
 
-    void OnDisable()
+    void OnDestroy()
     {
-        if (TwoPlayerButton != null)
-            TwoPlayerButton.onClick.RemoveListener(PlayerSelect);
-        if (FourPlayerButton != null)
-            FourPlayerButton.onClick.RemoveListener(PlayerSelect);
+        if (current == this)
+            current = null;
     }
 
-    void PlayerSelect()
+    public static void SetTwoPlayer()
     {
         if (GameStart)
             return;
 
-        GameStart = true;
+        TwoPlayer = true;
+        FourPlayer = false;
+        OnTwoPlayer?.Invoke();
+        BeginGame();
+    }
+
+    public static void SetFourPlayer()
+    {
+        if (GameStart)
+            return;
+
+        FourPlayer = true;
+        TwoPlayer = false;
+        OnFourPlayer?.Invoke();
+        BeginGame();
+    }
+
+    static void BeginGame()
+    {
+        GameStart = true; 
         OnGameStart?.Invoke();
-        StartUI.SetActive(false);
+        if (current != null && current.StartUI != null)
+            current.StartUI.SetActive(false);
     }
 }

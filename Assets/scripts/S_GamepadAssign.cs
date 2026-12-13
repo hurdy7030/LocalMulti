@@ -3,12 +3,12 @@ using UnityEngine.InputSystem;
 
 public class S_GamepadAssign : MonoBehaviour
 {
-    [SerializeField, Range(1, 2)]
+    [SerializeField, Range(1, 4)]
     private int controllerNumber = 1;
 
     public int ControllerNumber => controllerNumber;
 
-    private static readonly Gamepad[] controllerSlots = new Gamepad[2];
+    private static readonly Gamepad[] controllerSlots = new Gamepad[4];
 
     public Gamepad Assigned { get; private set; }
 

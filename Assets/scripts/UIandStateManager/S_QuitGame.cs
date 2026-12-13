@@ -14,7 +14,11 @@ public class S_QuitGame : MonoBehaviour
     private void QuitGame()
     {
         Application.Quit();
-        
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+
         Time.timeScale = 0;
         quitButton.onClick.RemoveListener(QuitGame);
     }

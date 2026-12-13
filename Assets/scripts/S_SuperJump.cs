@@ -30,7 +30,7 @@ public class S_SuperJump : MonoBehaviour
 
     private Light FindPlayerLight()
     {
-        string lightName = gamepadAssign.ControllerNumber == 2 ? "Blue_Light" : "RED_Light";
+        string lightName = gamepadAssign.ControllerNumber % 2 == 0 ? "Blue_Light" : "RED_Light";
         foreach (Light light in GetComponentsInChildren<Light>(true))
         {
             if (light.gameObject.name.Equals(lightName, System.StringComparison.OrdinalIgnoreCase))
