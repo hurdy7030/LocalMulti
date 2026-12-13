@@ -15,11 +15,13 @@ public class S_Timer : MonoBehaviour
     void OnEnable()
     {
         S_EndGame.OnEndGame += Stop;
+        S_StartGameManager.OnGameStart += Begin;
     }
 
     void OnDisable()
     {
         S_EndGame.OnEndGame -= Stop;
+        S_StartGameManager.OnGameStart -= Begin;
     }
 
     void Start()
@@ -28,8 +30,10 @@ public class S_Timer : MonoBehaviour
             timerText = GetComponentInChildren<TMP_Text>();
 
         remaining = duration;
-        running = remaining > 0f;
+        running = false;
         ShowTime();
+        if (S_StartGameManager.GameStart)
+            Begin();
     }
 
     void Update()
@@ -48,6 +52,14 @@ public class S_Timer : MonoBehaviour
         }
 
         ShowTime();
+    }
+
+    void Begin()
+    {
+        if (!S_StartGameManager.GameStart)
+            return;
+
+        running = remaining > 0f;
     }
 
     void Stop()

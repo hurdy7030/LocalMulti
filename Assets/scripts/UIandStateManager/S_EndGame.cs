@@ -40,8 +40,8 @@ public class S_EndGame : MonoBehaviour
         OnEndGame?.Invoke();
 
         if (current != null && current.EndMenu != null)
-            current.EndMenu.SetActive(true);
+            current.EndMenu.SetActive(true); //open end menu
 
-        Time.timeScale = 0f;
+        Time.timeScale = 0f; //pause game
     }
 }

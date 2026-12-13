@@ -45,6 +45,8 @@ public class S_PlayerControl : MonoBehaviour
     private float spinSign = -1f;
     private bool canJump = true;
     private bool grounded;
+    private bool gameStarted;
+    private bool acceptGameplayButtons;
 
     private void Awake()
     {
@@ -67,6 +69,30 @@ public class S_PlayerControl : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        S_StartGameManager.OnGameStart += HandleGameStart;
+        gameStarted = S_StartGameManager.GameStart;
+        acceptGameplayButtons = gameStarted;
+    }
+
+    private void OnDisable()
+    {
+        S_StartGameManager.OnGameStart -= HandleGameStart;
+    }
+
+    private void HandleGameStart()
+    {
+        gameStarted = true;
+        jumpRequested = false;
+        spinRequested = false;
+    }
+
+    private void LateUpdate()
+    {
+        acceptGameplayButtons = gameStarted;
+    }
+
     private void Update()
     {
         Gamepad gamepad = gamepadAssign.GetAssignedGamepad();
@@ -77,6 +103,9 @@ public class S_PlayerControl : MonoBehaviour
         }
 
         stick = ApplyStickDeadzone(gamepad.leftStick.ReadValue());
+        if (!acceptGameplayButtons)
+            return;
+
         if (gamepad.buttonSouth.wasPressedThisFrame && canJump)
             jumpRequested = true;
         if (!spinning && !spinRequested)
@@ -93,6 +122,9 @@ public class S_PlayerControl : MonoBehaviour
     {
         if (grounded && body.linearVelocity.y <= 0.1f)
             canJump = true;
+
+        if (!gameStarted)
+            return;
 
         if (spinRequested && !spinning)
         {
