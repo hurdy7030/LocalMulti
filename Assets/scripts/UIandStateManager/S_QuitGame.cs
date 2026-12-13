@@ -14,6 +14,7 @@ public class S_QuitGame : MonoBehaviour
     private void QuitGame()
     {
         Application.Quit();
+        
         Time.timeScale = 0;
         quitButton.onClick.RemoveListener(QuitGame);
     }

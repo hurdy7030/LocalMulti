@@ -9,9 +9,11 @@ public class S_StartGameManager : MonoBehaviour
     public static bool GameStart { get; private set; }
 
     [SerializeField]
-    private Button startButton;
+    private Button TwoPlayerButton;
     [SerializeField]
-    private Button endButton;
+    private Button FourPlayerButton;
+    [SerializeField]
+    private GameObject StartUI;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetState()
@@ -22,14 +24,18 @@ public class S_StartGameManager : MonoBehaviour
 
     void OnEnable()
     {
-        if (startButton != null)
-            startButton.onClick.AddListener(PlayerSelect);
+        if (TwoPlayerButton != null)
+            TwoPlayerButton.onClick.AddListener(PlayerSelect);
+        if (FourPlayerButton != null)
+            FourPlayerButton.onClick.AddListener(PlayerSelect);
     }
 
     void OnDisable()
     {
-        if (startButton != null)
-            startButton.onClick.RemoveListener(PlayerSelect);
+        if (TwoPlayerButton != null)
+            TwoPlayerButton.onClick.RemoveListener(PlayerSelect);
+        if (FourPlayerButton != null)
+            FourPlayerButton.onClick.RemoveListener(PlayerSelect);
     }
 
     void PlayerSelect()
@@ -39,5 +45,6 @@ public class S_StartGameManager : MonoBehaviour
 
         GameStart = true;
         OnGameStart?.Invoke();
+        StartUI.SetActive(false);
     }
 }

@@ -12,6 +12,10 @@ public class S_UISelect : MonoBehaviour
     private Button AfterStartButton;
     [SerializeField]
     private Button AfterEndButton;
+    [SerializeField]
+    private Button TwoPlayerButton;
+    [SerializeField]
+    private Button FourPlayerButton;
 
     [SerializeField, Range(0.2f, 1f)]
     private float hoverDarken = 0.55f;
@@ -19,59 +23,89 @@ public class S_UISelect : MonoBehaviour
     [SerializeField, Range(0.2f, 0.9f)]
     private float stickThreshold = 0.5f;
 
-    Button[] buttons;
+    Button[] pair;
     ColorBlock[] baseColors;
-    int hoveredIndex;
+    bool hoveringEnd;
     bool gameStarted;
+    bool choosingPlayers;
     bool stickUpHeld;
     bool stickDownHeld;
-
-    void Awake()
-    {
-        buttons = new[] { BeforeStartButton, BeforeEndButton, AfterStartButton, AfterEndButton };
-        baseColors = new ColorBlock[buttons.Length];
-        for (int i = 0; i < buttons.Length; i++)
-        {
-            if (buttons[i] != null)
-                baseColors[i] = buttons[i].colors;
-        }
-    }
 
     void OnEnable()
     {
         S_StartGameManager.OnGameStart += HandleGameStart;
+        if (BeforeStartButton != null)
+            BeforeStartButton.onClick.AddListener(OpenPlayerButtons);
         gameStarted = S_StartGameManager.GameStart;
-        if (!gameStarted)
-            ShowHover(0);
+        choosingPlayers = false;
+        SetPair();
     }
 
     void OnDisable()
     {
         S_StartGameManager.OnGameStart -= HandleGameStart;
+        if (BeforeStartButton != null)
+            BeforeStartButton.onClick.RemoveListener(OpenPlayerButtons);
+        RestoreColors();
     }
 
     void HandleGameStart()
     {
         gameStarted = true;
+        SetPair();
+    }
+
+    void OpenPlayerButtons()
+    {
+        SetButtonActive(BeforeStartButton, false);
+        SetButtonActive(BeforeEndButton, false);
+        SetButtonActive(TwoPlayerButton, true);
+        SetButtonActive(FourPlayerButton, true);
+        choosingPlayers = true;
+        SetPair();
+    }
+
+    static void SetButtonActive(Button button, bool active)
+    {
+        if (button != null)
+            button.gameObject.SetActive(active);
+    }
+
+    void SetPair()
+    {
         RestoreColors();
+
+        if (gameStarted)
+            pair = new[] { AfterStartButton, AfterEndButton };
+        else if (choosingPlayers)
+            pair = new[] { TwoPlayerButton, FourPlayerButton };
+        else
+            pair = new[] { BeforeStartButton, BeforeEndButton };
+
+        baseColors = new ColorBlock[pair.Length];
+        for (int i = 0; i < pair.Length; i++)
+        {
+            if (pair[i] != null)
+                baseColors[i] = pair[i].colors;
+        }
+
+        ShowHover(false);
     }
 
     void Update()
     {
-        if (gameStarted || buttons == null || buttons.Length == 0)
+        if (pair == null)
             return;
 
-        int direction = 0;
+        bool toggle = false;
         bool confirm = false;
         bool stickUp = false;
         bool stickDown = false;
 
         foreach (Gamepad pad in Gamepad.all)
         {
-            if (pad.dpad.up.wasPressedThisFrame)
-                direction = -1;
-            else if (pad.dpad.down.wasPressedThisFrame)
-                direction = 1;
+            if (pad.dpad.up.wasPressedThisFrame || pad.dpad.down.wasPressedThisFrame)
+                toggle = true;
 
             float stickY = pad.leftStick.ReadValue().y;
             if (stickY >= stickThreshold)
@@ -83,31 +117,30 @@ public class S_UISelect : MonoBehaviour
                 confirm = true;
         }
 
-        if (stickUp && !stickUpHeld)
-            direction = -1;
-        else if (stickDown && !stickDownHeld)
-            direction = 1;
+        if ((stickUp && !stickUpHeld) || (stickDown && !stickDownHeld))
+            toggle = true;
 
         stickUpHeld = stickUp;
         stickDownHeld = stickDown;
 
-        if (direction != 0)
-            ShowHover(hoveredIndex + direction);
+        if (toggle)
+            ShowHover(!hoveringEnd);
 
         if (confirm)
             Confirm();
     }
 
-    void ShowHover(int index)
+    void ShowHover(bool end)
     {
-        if (buttons.Length == 0)
+        if (pair == null || pair.Length == 0)
             return;
 
-        hoveredIndex = (index % buttons.Length + buttons.Length) % buttons.Length;
+        hoveringEnd = end;
+        int hoveredIndex = end ? 1 : 0;
 
-        for (int i = 0; i < buttons.Length; i++)
+        for (int i = 0; i < pair.Length; i++)
         {
-            Button button = buttons[i];
+            Button button = pair[i];
             if (button == null)
                 continue;
 
@@ -128,19 +161,23 @@ public class S_UISelect : MonoBehaviour
 
     void RestoreColors()
     {
-        if (buttons == null)
+        if (pair == null)
             return;
 
-        for (int i = 0; i < buttons.Length; i++)
+        for (int i = 0; i < pair.Length; i++)
         {
-            if (buttons[i] != null)
-                buttons[i].colors = baseColors[i];
+            if (pair[i] != null)
+                pair[i].colors = baseColors[i];
         }
     }
 
     void Confirm()
     {
-        Button button = buttons[hoveredIndex];
+        int index = hoveringEnd ? 1 : 0;
+        if (index >= pair.Length)
+            return;
+
+        Button button = pair[index];
         if (button != null)
             button.onClick.Invoke();
     }
