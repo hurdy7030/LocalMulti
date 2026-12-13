@@ -28,7 +28,7 @@ public class S_UISelect : MonoBehaviour
 
     void Awake()
     {
-        buttons = new[] { startButton, endButton };
+        buttons = new[] { BeforeStartButton, BeforeEndButton, AfterStartButton, AfterEndButton };
         baseColors = new ColorBlock[buttons.Length];
         for (int i = 0; i < buttons.Length; i++)
         {
