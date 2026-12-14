@@ -57,7 +57,14 @@ public class S_PlayerDam : MonoBehaviour
     private static void ResetStatics()
     {
         if (paused) Time.timeScale = previousTimeScale;
+        ResetMatch();
+    }
+
+    public static void ResetMatch()
+    {
         paused = false;
+        resumeAt = 0f;
+        previousTimeScale = 1f;
         players.Clear();
         balls.Clear();
         pausedControls.Clear();

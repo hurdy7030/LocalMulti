@@ -19,8 +19,43 @@ public class S_Goal : MonoBehaviour
     [SerializeField] AudioClip CrowdCheerAudioClip;
     [SerializeField] AudioClip WhistlingAudioClip;
 
-    [SerializeField] public int litCount;
+    enum TeamSide
+    {
+        Red,
+        Blue
+    }
+
+    [SerializeField]
+    TeamSide scoringSide = TeamSide.Red;
+
+    public static int BlueTeamlitCount { get; private set; }
+    public static int RedTeamlitCount { get; private set; }
     private bool gameEnded;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetState()
+    {
+        ResetMatch();
+    }
+
+    public static void ResetMatch()
+    {
+        BlueTeamlitCount = 0;
+        RedTeamlitCount = 0;
+    }
+
+    static int CountFor(TeamSide side)
+    {
+        return side == TeamSide.Blue ? BlueTeamlitCount : RedTeamlitCount;
+    }
+
+    static void AddScore(TeamSide side)
+    {
+        if (side == TeamSide.Blue)
+            BlueTeamlitCount++;
+        else
+            RedTeamlitCount++;
+    }
 
     private void OnEnable()
     {
@@ -72,7 +107,7 @@ public class S_Goal : MonoBehaviour
         pendingReset = true;
         StartCoroutine(ResetAfterDelay(ball));
 
-        if (scoreSlots != null && scoreSlots.Length > 0 && litCount >= scoreSlots.Length)
+        if (scoreSlots != null && scoreSlots.Length > 0 && CountFor(scoringSide) >= scoreSlots.Length)
             S_EndGame.End();
     }
 
@@ -83,11 +118,12 @@ public class S_Goal : MonoBehaviour
 
     private void LightNextScore()
     {
-        if (scoreSlots == null || litCount >= scoreSlots.Length)
+        int count = CountFor(scoringSide);
+        if (scoreSlots == null || count >= scoreSlots.Length)
             return;
 
-        Image slot = scoreSlots[litCount];
-        litCount++;
+        Image slot = scoreSlots[count];
+        AddScore(scoringSide);
         if (slot == null)
             return;
 

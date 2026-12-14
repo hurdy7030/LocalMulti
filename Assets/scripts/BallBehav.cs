@@ -11,11 +11,14 @@ public class BallBehav : MonoBehaviour
     private float hitImpulseBeforeOverride;
 
     [SerializeField] private CameraShake shakeCamera;
+    [SerializeField] private float BallPauseTime = 1f;
 
     private Rigidbody body;
     private Vector3 startingPosition;
     private Quaternion startingRotation;
     private bool resetRequested;
+    private bool holding;
+    private float heldFor;
 
     private void Awake()
     {
@@ -56,14 +59,46 @@ public class BallBehav : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!resetRequested)
+        if (resetRequested)
+        {
+            resetRequested = false;
+            HoldAtStart();
+        }
+
+        if (!holding)
             return;
 
-        resetRequested = false;
+        heldFor += Time.fixedDeltaTime;
+        PinAtStart();
+        if (heldFor >= BallPauseTime)
+            Release();
+    }
+
+    private void HoldAtStart()
+    {
+        holding = true;
+        heldFor = 0f;
+        PinAtStart();
+    }
+
+    private void PinAtStart()
+    {
         body.linearVelocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
+        body.useGravity = false;
+        body.isKinematic = true;
         body.position = startingPosition;
         body.rotation = startingRotation;
+        transform.SetPositionAndRotation(startingPosition, startingRotation);
+    }
+
+    private void Release()
+    {
+        holding = false;
+        body.isKinematic = false;
+        body.useGravity = true;
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
         body.WakeUp();
     }
 

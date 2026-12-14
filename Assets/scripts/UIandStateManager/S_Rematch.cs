@@ -38,7 +38,12 @@ public class S_Rematch : MonoBehaviour
 
     void Rematch()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        Time.timeScale = 1f;
+        S_StartGameManager.ResetMatch();
+        S_EndGame.ResetMatch();
+        S_PlayerDam.ResetMatch();
+        S_Goal.ResetMatch();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
 /*

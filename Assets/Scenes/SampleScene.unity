@@ -3935,6 +3935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallBehav
   ballHitImpulse: 3
   shakeCamera: {fileID: 330585548}
+  BallPauseTime: 1
 --- !u!1 &326156141
 GameObject:
   m_ObjectHideFlags: 0
@@ -4710,7 +4711,7 @@ MonoBehaviour:
   ballSpeedThreshold: 9
   knockbackSpeed: 10
   upwardSpeed: 10
-  hitStopDuration: 0.3
+  hitStopDuration: 0.2
   flashDuration: 0.12
   controlLockDuration: 0.4
 --- !u!114 &401320491
@@ -5274,6 +5275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallBehav
   ballHitImpulse: 6
   shakeCamera: {fileID: 330585548}
+  BallPauseTime: 1
 --- !u!54 &438283474
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -10373,7 +10375,7 @@ MonoBehaviour:
   litColor: {r: 1, g: 1, b: 1, a: 1}
   CrowdCheerAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
   WhistlingAudioClip: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
-  litCount: 0
+  scoringSide: 1
 --- !u!82 &1557290256
 AudioSource:
   m_ObjectHideFlags: 0
@@ -11000,6 +11002,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1627819706}
+  - component: {fileID: 1627819707}
   m_Layer: 5
   m_Name: Win Texts
   m_TagString: Untagged
@@ -11016,7 +11019,7 @@ Transform:
   m_GameObject: {fileID: 1627819705}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -84, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11024,6 +11027,20 @@ Transform:
   - {fileID: 406247261}
   m_Father: {fileID: 635203322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1627819707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627819705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 394beca7b99c4494e92d223d1bce8769, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::S_WhoWin
+  BlueWinUI: {fileID: 2112383924}
+  RedWinUI: {fileID: 406247260}
 --- !u!1001 &1631169189
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11871,7 +11888,7 @@ MonoBehaviour:
   litColor: {r: 1, g: 1, b: 1, a: 1}
   CrowdCheerAudioClip: {fileID: 8300000, guid: a99e005a14d095243a9cca269ee1f269, type: 3}
   WhistlingAudioClip: {fileID: 8300000, guid: da71cbe2313843d4ba403cd9baf4e4b2, type: 3}
-  litCount: 0
+  scoringSide: 0
 --- !u!82 &1729374954
 AudioSource:
   m_ObjectHideFlags: 0
@@ -15892,7 +15909,7 @@ MonoBehaviour:
   ballSpeedThreshold: 9
   knockbackSpeed: 10
   upwardSpeed: 10
-  hitStopDuration: 0.3
+  hitStopDuration: 0.2
   flashDuration: 0.12
   controlLockDuration: 0.4
 --- !u!114 &2047587064
@@ -16566,7 +16583,7 @@ MonoBehaviour:
   ballSpeedThreshold: 9
   knockbackSpeed: 10
   upwardSpeed: 10
-  hitStopDuration: 0.3
+  hitStopDuration: 0.2
   flashDuration: 0.12
   controlLockDuration: 0.4
 --- !u!114 &8631169200
@@ -16584,7 +16601,7 @@ MonoBehaviour:
   ballSpeedThreshold: 9
   knockbackSpeed: 10
   upwardSpeed: 10
-  hitStopDuration: 0.3
+  hitStopDuration: 0.2
   flashDuration: 0.12
   controlLockDuration: 0.4
 --- !u!1660057539 &9223372036854775807

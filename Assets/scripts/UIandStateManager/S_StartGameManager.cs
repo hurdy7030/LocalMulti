@@ -21,6 +21,11 @@ public class S_StartGameManager : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetState()
     {
+        ResetMatch();
+    }
+
+    public static void ResetMatch()
+    {
         GameStart = false;
         TwoPlayer = false;
         FourPlayer = false;

@@ -13,6 +13,11 @@ public class S_EndGame : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetState()
     {
+        ResetMatch();
+    }
+
+    public static void ResetMatch()
+    {
         ended = false;
         OnEndGame = null;
         current = null;
