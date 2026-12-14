@@ -1,15 +1,28 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class S_Rematch : MonoBehaviour
 {
 
+/*
     [SerializeField]
     private GameObject EndUI;
+
+    [Header("StartUI Pages")]
     [SerializeField]
-    private GameObject StartUI;
+    private GameObject TotalStartUI;
+    [SerializeField]
+    private GameObject GameStartUI;
+    [SerializeField]
+    private GameObject PlayerSelectionUI;
+    [SerializeField]
+    private GameObject ScoreUI;
+*/
+
     [SerializeField]
     private Button RematchButton;
+
 
     void OnEnable()
     {
@@ -25,9 +38,18 @@ public class S_Rematch : MonoBehaviour
 
     void Rematch()
     {
-        if (EndUI != null)
-            EndUI.SetActive(false);
-        if (StartUI != null)
-            StartUI.SetActive(true);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
+
+/*
+    void StartInitialize()
+    {
+        if (TotalStartUI != null)
+            TotalStartUI.SetActive(true);
+            GameStartUI.SetActive(true);
+            PlayerSelectionUI.SetActive(false);
+            ScoreUI.SetActive(false);
+    }
+*/
 }
+

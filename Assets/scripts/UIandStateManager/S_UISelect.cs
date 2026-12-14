@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class S_UISelect : MonoBehaviour
 {
+    [Header("Buttons")]
     [SerializeField]
     private Button BeforeStartButton;
     [SerializeField]
@@ -17,6 +18,12 @@ public class S_UISelect : MonoBehaviour
     [SerializeField]
     private Button FourPlayerButton;
 
+    [Header("UIPages")]
+    [SerializeField]
+    private GameObject PlayerSelectionUI;
+    [SerializeField]
+    private GameObject StartUI;
+    
     [SerializeField, Range(0.2f, 1f)]
     private float hoverDarken = 0.55f;
 
@@ -27,6 +34,7 @@ public class S_UISelect : MonoBehaviour
     ColorBlock[] baseColors;
     bool hoveringEnd;
     bool gameStarted;
+    bool matchEnded;
     bool choosingPlayers;
     bool stickUpHeld;
     bool stickDownHeld;
@@ -34,6 +42,7 @@ public class S_UISelect : MonoBehaviour
     void OnEnable()
     {
         S_StartGameManager.OnGameStart += HandleGameStart;
+        S_EndGame.OnEndGame += HandleEndGame;
         if (BeforeStartButton != null)
             BeforeStartButton.onClick.AddListener(OpenPlayerButtons);
         if (TwoPlayerButton != null)
@@ -41,6 +50,7 @@ public class S_UISelect : MonoBehaviour
         if (FourPlayerButton != null)
             FourPlayerButton.onClick.AddListener(S_StartGameManager.SetFourPlayer);
         gameStarted = S_StartGameManager.GameStart;
+        matchEnded = false;
         choosingPlayers = false;
         SetPair();
     }
@@ -48,6 +58,7 @@ public class S_UISelect : MonoBehaviour
     void OnDisable()
     {
         S_StartGameManager.OnGameStart -= HandleGameStart;
+        S_EndGame.OnEndGame -= HandleEndGame;
         if (BeforeStartButton != null)
             BeforeStartButton.onClick.RemoveListener(OpenPlayerButtons);
         if (TwoPlayerButton != null)
@@ -63,12 +74,18 @@ public class S_UISelect : MonoBehaviour
         SetPair();
     }
 
+    void HandleEndGame()
+    {
+        matchEnded = true;
+        SetPair();
+    }
+
     void OpenPlayerButtons()
     {
+        PlayerSelectionUI.SetActive(true);
+        StartUI.SetActive(false);
         SetButtonActive(BeforeStartButton, false);
         SetButtonActive(BeforeEndButton, false);
-        SetButtonActive(TwoPlayerButton, true);
-        SetButtonActive(FourPlayerButton, true);
         choosingPlayers = true;
         SetPair();
     }
@@ -82,6 +99,12 @@ public class S_UISelect : MonoBehaviour
     void SetPair()
     {
         RestoreColors();
+
+        if (gameStarted && !matchEnded)
+        {
+            pair = null;
+            return;
+        }
 
         if (gameStarted) pair = new[] { AfterStartButton, AfterEndButton };
 

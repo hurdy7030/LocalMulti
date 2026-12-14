@@ -19,7 +19,7 @@ public class S_Goal : MonoBehaviour
     [SerializeField] AudioClip CrowdCheerAudioClip;
     [SerializeField] AudioClip WhistlingAudioClip;
 
-    private int litCount;
+    [SerializeField] public int litCount;
     private bool gameEnded;
 
     private void OnEnable()
@@ -45,13 +45,10 @@ public class S_Goal : MonoBehaviour
             return;
 
         TryScore(ball);
-        if (scoreParticleSystem != null)
-            scoreParticleSystem.Play();
+        if (scoreParticleSystem != null) scoreParticleSystem.Play();
 
-        if (CrowdCheerAudioClip != null)
-            GetComponent<AudioSource>().PlayOneShot(CrowdCheerAudioClip, 0.75f);
-        if (WhistlingAudioClip != null)
-            GetComponent<AudioSource>().PlayOneShot(WhistlingAudioClip, 1f);
+        if (CrowdCheerAudioClip != null) GetComponent<AudioSource>().PlayOneShot(CrowdCheerAudioClip, 0.75f);
+        if (WhistlingAudioClip != null) GetComponent<AudioSource>().PlayOneShot(WhistlingAudioClip, 1f);
     }
 
     private static BallBehav GetBall(Rigidbody rigidbody, Component collider)

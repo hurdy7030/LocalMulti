@@ -13,6 +13,8 @@ public class S_StartGameManager : MonoBehaviour
 
     [SerializeField]
     private GameObject StartUI;
+    [SerializeField]
+    private GameObject ScoreUI;
 
     static S_StartGameManager current;
 
@@ -67,5 +69,7 @@ public class S_StartGameManager : MonoBehaviour
         OnGameStart?.Invoke();
         if (current != null && current.StartUI != null)
             current.StartUI.SetActive(false);
+        if (current != null && current.ScoreUI != null)
+            current.ScoreUI.SetActive(true);
     }
 }
