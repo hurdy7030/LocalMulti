@@ -20,6 +20,11 @@ public class CameraFollow : MonoBehaviour
         cameraShake = GetComponent<CameraShake>();
     }
 
+    public void SetBasePosition(Vector3 position)
+    {
+        initialPosition = position;
+    }
+
     private void LateUpdate()
     {
         float desiredOffset = target != null
